@@ -1,0 +1,186 @@
+/* Colors and shapes follow YouTube's own menus, chips and toggles. */
+:root {
+  --bg: #ffffff;
+  --text: #0f0f0f;
+  --text-secondary: #606060;
+  --surface: rgba(0, 0, 0, 0.05);
+  --surface-hover: rgba(0, 0, 0, 0.1);
+  --divider: rgba(0, 0, 0, 0.1);
+  --track: #909090;
+  --link: #065fd4;
+  --accent: #ff0033;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #212121;
+    --text: #f1f1f1;
+    --text-secondary: #aaaaaa;
+    --surface: rgba(255, 255, 255, 0.1);
+    --surface-hover: rgba(255, 255, 255, 0.2);
+    --divider: rgba(255, 255, 255, 0.2);
+    --track: #717171;
+    --link: #3ea6ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  width: 300px;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 14px/20px "Roboto", "Arial", sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  cursor: pointer;
+}
+
+.row-title {
+  display: block;
+  font-weight: 500;
+}
+
+.row-status {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+[data-state="paused"] .row-status {
+  color: var(--accent);
+}
+
+/* Toggle: thin track with a round knob, like the switches in the player settings menu */
+.switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--track);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.switch::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transition: transform 0.1s;
+}
+
+.switch:checked {
+  background: var(--accent);
+}
+
+.switch:checked::before {
+  transform: translateX(20px);
+}
+
+.section {
+  padding-bottom: 14px;
+}
+
+.section-title {
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip,
+.button {
+  border: 0;
+  background: var(--surface);
+  color: var(--text);
+  font: 500 14px/20px "Roboto", "Arial", sans-serif;
+  cursor: pointer;
+}
+
+.chip {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+}
+
+.button {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 18px;
+}
+
+.chip:hover,
+.button:hover {
+  background: var(--surface-hover);
+}
+
+.note {
+  padding: 12px 0;
+  border-top: 1px solid var(--divider);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.links {
+  display: flex;
+  gap: 16px;
+}
+
+.links a {
+  color: var(--link);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}

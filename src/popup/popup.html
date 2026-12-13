@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <img class="logo" src="../icons/icon.svg" alt="" width="28" height="28">
+    <div>
+      <h1 class="title">No Distractions</h1>
+      <p class="subtitle">for YouTube</p>
+    </div>
+  </header>
+
+  <!-- Markup starts in the default state (on, not paused), so the switch does not animate on open. -->
+  <label class="row">
+    <span>
+      <span class="row-title">Hide distractions</span>
+      <span class="row-status" id="status">On</span>
+    </span>
+    <input class="switch" id="enabled" type="checkbox" role="switch" checked>
+  </label>
+
+  <section class="section" id="pause">
+    <h2 class="section-title">Pause for</h2>
+    <div class="chips">
+      <button class="chip" type="button" data-pause="15">15 min</button>
+      <button class="chip" type="button" data-pause="60">1 hour</button>
+      <button class="chip" type="button" data-pause="tomorrow">Until tomorrow</button>
+    </div>
+  </section>
+
+  <section class="section" id="resume-section" hidden>
+    <button class="button" id="resume" type="button">Resume now</button>
+  </section>
+
+  <p class="note">Hides the home feed, Shorts, recommendations and end screens. Search and comments stay.</p>
+
+  <footer class="links">
+    <a href="https://github.com/AlikhanSharapov01/youtube-no-distractions" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/AlikhanSharapov01/youtube-no-distractions/issues/new" target="_blank" rel="noopener">Report a bug</a>
+  </footer>
+
+  <script src="../shared/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
